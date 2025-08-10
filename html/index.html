@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BhawanaBoard - Emotional Expression Platform for Nepali Youth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --light: #F8F9FA;
+            --dark: #343A40;
+            --success: #28A745;
+            --info: #17A2B8;
+            --warning: #FFC107;
+            --danger: #DC3545;
+            --nepali-red: #DC143C;
+            --nepali-blue: #000080;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--nepali-blue), var(--primary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero {
+            background: url('https://images.unsplash.com/photo-1518655048521-f130df041f66?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #e05570;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 15px;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .emotion-wall {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .wall-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .post-form {
+            margin-bottom: 30px;
+        }
+        
+        .post-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: none;
+            font-family: inherit;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            min-height: 100px;
+        }
+        
+        .emotion-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .emotion-option {
+            background-color: var(--light);
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .emotion-option:hover, .emotion-option.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .post {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .post-user {
+            font-weight: 600;
+        }
+        
+        .post-time {
+            font-size: 0.8rem;
+            color: #666;
+            margin-left: 10px;
+        }
+        
+        .post-emotion {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+        
+        .post-content {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .post-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .post-action {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .post-action:hover {
+            color: var(--primary);
+        }
+        
+        .post-action i {
+            margin-right: 5px;
+        }
+        
+        .gratitude-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary), var(--nepali-blue));
+            color: white;
+            text-align: center;
+        }
+        
+        .gratitude-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .gratitude-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .gratitude-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .gratitude-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .gratitude-post {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .gratitude-post:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .gratitude-post i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .resources {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .resource-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .resource-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .resource-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .resource-card:hover .resource-img img {
+            transform: scale(1.1);
+        }
+        
+        .resource-content {
+            padding: 20px;
+        }
+        
+        .resource-content h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .resource-content p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .resource-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .resource-link i {
+            margin-left: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        .testimonials {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin: 0 20px;
+        }
+        
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid var(--light);
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.5rem;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .testimonial-role {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .slick-dots {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+        
+        .slick-dots li {
+            margin: 0 5px;
+        }
+        
+        .slick-dots li button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            border: none;
+            font-size: 0;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slick-dots li.slick-active button {
+            background-color: var(--primary);
+        }
+        
+        .about {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .team {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-img {
+            height: 250px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 3rem;
+        }
+        
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .team-member:hover .team-img img {
+            transform: scale(1.1);
+        }
+        
+        .team-info {
+            padding: 20px;
+        }
+        
+        .team-info h3 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .team-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .team-social a {
+            color: #666;
+            transition: all 0.3s ease;
+        }
+        
+        .team-social a:hover {
+            color: var(--primary);
+        }
+        
+        .faq {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .accordion-item {
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            padding: 15px 20px;
+            background-color: var(--light);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .accordion-header:hover {
+            background-color: #e9ecef;
+        }
+        
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-content {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .accordion-item.active .accordion-header {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .contact {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .contact-detail i {
+            color: var(--primary);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-family: inherit;
+        }
+        
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social a {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-img {
+                order: -1;
+            }
+        }
+        
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        
+        @keyframes modalFadeIn {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .close-modal:hover {
+            color: var(--dark);
+        }
+        
+        /* Daily affirmation widget */
+        .affirmation-widget {
+            background: linear-gradient(135deg, var(--primary), var(--nepali-blue));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .affirmation-widget h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .affirmation-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .refresh-affirmation {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .refresh-affirmation:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Mood tracker */
+        .mood-tracker {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .mood-tracker h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .mood-options {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .mood-option {
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .mood-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .mood-icon {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .happy { color: #28A745; }
+        .neutral { color: #FFC107; }
+        .sad { color: #17A2B8; }
+        .angry { color: #DC3545; }
+        .anxious { color: #6C63FF; }
+        
+        .mood-stats {
+            margin-top: 20px;
+        }
+        
+        .mood-stat {
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .stat-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .stat-progress {
+            height: 100%;
+            border-radius: 4px;
+        }
+        
+        .happy-bar { background-color: #28A745; width: 40%; }
+        .neutral-bar { background-color: #FFC107; width: 30%; }
+        .sad-bar { background-color: #17A2B8; width: 15%; }
+        .angry-bar { background-color: #DC3545; width: 10%; }
+        .anxious-bar { background-color: #6C63FF; width: 5%; }
+        
+        /* Response message */
+        .response-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1002;
+            display: none;
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { 
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Response Message -->
+    <div class="response-message" id="response-message">
+        <i class="fas fa-check-circle"></i> Your response has been recorded!
+    </div>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <span>BhawanaBoard</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#emotion-wall">Emotion Wall</a></li>
+                    <li><a href="#gratitude">Gratitude</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" id="login-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="slide-up">Express Your Emotions Freely</h1>
+            <p class="slide-up">A safe, anonymous space for Nepali youth to share feelings, find support, and build emotional resilience together.</p>
+            <div class="slide-up">
+                <a href="#emotion-wall" class="btn">Share Your Feelings</a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Why BhawanaBoard?</h2>
+                <p>We provide a unique platform designed specifically for Nepali youth to express emotions in a culturally sensitive way.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>100% Anonymous</h3>
+                    <p>Share your feelings without revealing your identity. No personal data is collected or stored.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Peer Support</h3>
+                    <p>Receive positive feedback and encouragement from others who understand what you're going through.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Culturally Sensitive</h3>
+                    <p>Designed with Nepali cultural values in mind, providing a familiar space for emotional expression.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="emotion-wall" id="emotion-wall">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Emotion Wall</h2>
+                <p>Share what you're feeling today and see how others are doing. You're not alone.</p>
+            </div>
+            
+            <div class="wall-container slide-up">
+                <!-- Daily Affirmation Widget -->
+                <div class="affirmation-widget">
+                    <h3><i class="fas fa-quote-left"></i> Today's Affirmation</h3>
+                    <p class="affirmation-text">"Your feelings are valid and important. You have the strength to face today's challenges."</p>
+                    <button class="refresh-affirmation">Get Another <i class="fas fa-sync-alt"></i></button>
+                </div>
+                
+                <!-- Mood Tracker -->
+                <div class="mood-tracker">
+                    <h3><i class="fas fa-chart-line"></i> Track Your Mood</h3>
+                    <p>How are you feeling today?</p>
+                    <div class="mood-options">
+                        <div class="mood-option">
+                            <div class="mood-icon happy"><i class="fas fa-laugh"></i></div>
+                            <span>Happy</span>
+                        </div>
+                        <div class="mood-option">
+                            <div class="mood-icon neutral"><i class="fas fa-meh"></i></div>
+                            <span>Neutral</span>
+                        </div>
+                        <div class="mood-option">
+                            <div class="mood-icon sad"><i class="fas fa-sad-tear"></i></div>
+                            <span>Sad</span>
+                        </div>
+                        <div class="mood-option">
+                            <div class="mood-icon angry"><i class="fas fa-angry"></i></div>
+                            <span>Angry</span>
+                        </div>
+                        <div class="mood-option">
+                            <div class="mood-icon anxious"><i class="fas fa-flushed"></i></div>
+                            <span>Anxious</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mood-stats">
+                        <h4>Community Mood This Week</h4>
+                        <div class="mood-stat">
+                            <div class="stat-label">
+                                <span>Happy</span>
+                                <span>40%</span>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-progress happy-bar"></div>
+                            </div>
+                        </div>
+                        <div class="mood-stat">
+                            <div class="stat-label">
+                                <span>Neutral</span>
+                                <span>30%</span>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-progress neutral-bar"></div>
+                            </div>
+                        </div>
+                        <div class="mood-stat">
+                            <div class="stat-label">
+                                <span>Sad</span>
+                                <span>15%</span>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-progress sad-bar"></div>
+                            </div>
+                        </div>
+                        <div class="mood-stat">
+                            <div class="stat-label">
+                                <span>Angry</span>
+                                <span>10%</span>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-progress angry-bar"></div>
+                            </div>
+                        </div>
+                        <div class="mood-stat">
+                            <div class="stat-label">
+                                <span>Anxious</span>
+                                <span>5%</span>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-progress anxious-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Post Form -->
+                <div class="post-form">
+                    <textarea placeholder="What's on your mind today? Share anonymously..."></textarea>
+                    <div class="emotion-selector">
+                        <div class="emotion-option active">Happy</div>
+                        <div class="emotion-option">Sad</div>
+                        <div class="emotion-option">Anxious</div>
+                        <div class="emotion-option">Angry</div>
+                        <div class="emotion-option">Confused</div>
+                        <div class="emotion-option">Hopeful</div>
+                        <div class="emotion-option">Lonely</div>
+                        <div class="emotion-option">Grateful</div>
+                    </div>
+                    <button class="btn" id="post-btn">Post Anonymously</button>
+                </div>
+                
+                <!-- Sample Posts -->
+                <div class="post">
+                    <div class="post-header">
+                        <div class="post-avatar">A</div>
+                        <div class="post-user">Anonymous</div>
+                        <div class="post-time">2 hours ago</div>
+                        <div class="post-emotion">Happy</div>
+                    </div>
+                    <div class="post-content">
+                        Today I finally talked to my parents about changing my major. They were surprisingly supportive! I feel so relieved.
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action"><i class="fas fa-heart"></i> 12</div>
+                        <div class="post-action"><i class="fas fa-hands-helping"></i> Support</div>
+                        <div class="post-action"><i class="fas fa-share"></i> Share</div>
+                    </div>
+                </div>
+                
+                <div class="post">
+                    <div class="post-header">
+                        <div class="post-avatar">B</div>
+                        <div class="post-user">Anonymous</div>
+                        <div class="post-time">5 hours ago</div>
+                        <div class="post-emotion">Anxious</div>
+                    </div>
+                    <div class="post-content">
+                        My SEE results come out tomorrow and I can't sleep. What if I don't get good marks? My parents will be so disappointed.
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action"><i class="fas fa-heart"></i> 24</div>
+                        <div class="post-action"><i class="fas fa-hands-helping"></i> Support</div>
+                        <div class="post-action"><i class="fas fa-share"></i> Share</div>
+                    </div>
+                </div>
+                
+                <div class="post">
+                    <div class="post-header">
+                        <div class="post-avatar">C</div>
+                        <div class="post-user">Anonymous</div>
+                        <div class="post-time">1 day ago</div>
+                        <div class="post-emotion">Grateful</div>
+                    </div>
+                    <div class="post-content">
+                        Just wanted to say thank you to everyone who responded to my post last week. Your kind words really helped me through a tough time.
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action"><i class="fas fa-heart"></i> 37</div>
+                        <div class="post-action"><i class="fas fa-hands-helping"></i> Support</div>
+                        <div class="post-action"><i class="fas fa-share"></i> Share</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gratitude-section" id="gratitude">
+        <div class="container gratitude-container">
+            <h2 class="gratitude-title">Gratitude Corner</h2>
+            <p class="gratitude-subtitle">Research shows that practicing gratitude daily can improve mental wellbeing. Share something you're thankful for today.</p>
+            <a href="#" class="btn" id="share-gratitude">Share Your Gratitude</a>
+            
+            <div class="gratitude-posts">
+                <div class="gratitude-post">
+                    <i class="fas fa-sun"></i>
+                    <p>"I'm grateful for the sunny weather today after so much rain."</p>
+                    <small>- Anonymous</small>
+                </div>
+                <div class="gratitude-post">
+                    <i class="fas fa-utensils"></i>
+                    <p>"Thankful for my mom's delicious dal bhat after a long day."</p>
+                    <small>- Anonymous</small>
+                </div>
+                <div class="gratitude-post">
+                    <i class="fas fa-book"></i>
+                    <p>"Grateful to have access to education when so many don't."</p>
+                    <small>- Anonymous</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="resources" id="resources">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Mental Health Resources</h2>
+                <p>Vetted resources for Nepali youth seeking additional support and information.</p>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-card slide-up">
+                    <div class="resource-img">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Mental Health">
+                    </div>
+                    <div class="resource-content">
+                        <h3>Crisis Helplines</h3>
+                        <p>Immediate support for those in emotional distress. Available 24/7.</p>
+                        <a href="#" class="resource-link" id="helpline-link">View Helplines <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="resource-card slide-up">
+                    <div class="resource-img">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Counseling">
+                    </div>
+                    <div class="resource-content">
+                        <h3>Free Counseling Services</h3>
+                        <p>List of organizations offering free or low-cost counseling in Nepal.</p>
+                        <a href="#" class="resource-link" id="counselor-link">Find Counselors <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="resource-card slide-up">
+                    <div class="resource-img">
+                        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Education">
+                    </div>
+                    <div class="resource-content">
+                        <h3>Mental Health Education</h3>
+                        <p>Articles and videos explaining common mental health challenges.</p>
+                        <a href="#" class="resource-link" id="education-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Voices from Our Community</h2>
+                <p>Hear what young Nepalis are saying about their experience with BhawanaBoard.</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <div class="testimonial-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <p class="testimonial-text">"I never felt comfortable talking about my anxiety with friends. BhawanaBoard let me express myself without fear of judgment. The responses I got made me feel understood."</p>
+                    <h4 class="testimonial-author">Priya, 19</h4>
+                    <p class="testimonial-role">College Student, Kathmandu</p>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <p class="testimonial-text">"After SEE results, I was devastated. Reading posts from others who went through the same thing helped me realize I wasn't alone. This platform saved me during a dark time."</p>
+                    <h4 class="testimonial-author">Rajan, 17</h4>
+                    <p class="testimonial-role">High School Student, Pokhara</p>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <p class="testimonial-text">"As a counselor, I recommend BhawanaBoard to my students as a first step toward emotional awareness. It's culturally appropriate and reduces the stigma around mental health."</p>
+                    <h4 class="testimonial-author">Sunita Maharjan</h4>
+                    <p class="testimonial-role">School Counselor, Lalitpur</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About BhawanaBoard</h2>
+                    <p>BhawanaBoard was created by a team of Nepali students who recognized the need for safe emotional expression spaces for youth in Nepal. Our mission is to reduce the stigma around mental health through anonymous peer support.</p>
+                    <p>In Nepali culture, "Bhawana" represents deep feelings and emotions. We chose this name to reflect our commitment to honoring emotional experiences while providing a modern, digital "paati" (wall) for sharing.</p>
+                    <p>Our platform is built on psychological research showing that emotional expression and peer validation can significantly improve mental wellbeing, especially for young people.</p>
+                    <a href="#team" class="btn">Meet Our Team</a>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Nepali Youth">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Our Team</h2>
+                <p>The passionate individuals behind BhawanaBoard</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member slide-up">
+                    <div class="team-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Sahaj Sharma</h3>
+                        <p>Project Lead</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member slide-up">
+                    <div class="team-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Suryansh Shah</h3>
+                        <p>Technical Development</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member slide-up">
+                    <div class="team-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Navaraj Thapa</h3>
+                        <p>Community Outreach</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member slide-up">
+                    <div class="team-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Saksham Sunar</h3>
+                        <p>Content & Research</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-medium"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about BhawanaBoard</p>
+            </div>
+            
+            <div class="accordion">
+                <div class="accordion-item active">
+                    <div class="accordion-header">
+                        <span>Is BhawanaBoard really anonymous?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Yes! We don't collect any personal information or require login. Your posts are completely anonymous. We don't track IP addresses or use cookies that could identify you.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>How is this different from social media?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Unlike social media, BhawanaBoard is designed specifically for emotional expression without the pressure of likes, followers, or personal branding. We focus exclusively on creating a supportive space for sharing feelings.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>What happens if someone posts something concerning?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>While we can't monitor every post in real-time, we have systems to flag concerning content. Any posts suggesting self-harm or harm to others will be removed with links to crisis resources provided.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>Can I delete my posts?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Since we don't track who posts what, we can't offer individual post deletion. However, all posts are automatically anonymized and rotated out of visibility after 30 days.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>How can I support BhawanaBoard?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>You can help by sharing the platform with friends (without revealing your own posts), volunteering to moderate, or making a donation to help cover hosting costs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Get In Touch</h2>
+                <p>We'd love to hear from you</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info slide-up">
+                    <h3>Contact Information</h3>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>SaathiCircle Foundation, Kathmandu, Nepal</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <span>contact@bhawana.org.np</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+977 1 1234567</span>
+                        </div>
+                    </div>
+                    
+                    <h3>Follow Us</h3>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form slide-up">
+                    <form id="contact-form">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="text" placeholder="Subject">
+                        <textarea placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BhawanaBoard</h3>
+                    <p>A safe space for Nepali youth to express emotions and find peer support anonymously.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#emotion-wall">Emotion Wall</a></li>
+                        <li><a href="#gratitude">Gratitude Corner</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Crisis Helplines</a></li>
+                        <li><a href="#">Counseling Services</a></li>
+                        <li><a href="#">Mental Health Info</a></li>
+                        <li><a href="#">Research</a></li>
+                        <li><a href="#">Volunteer</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                        <li><a href="#">Data Protection</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 SaathiCircle Foundation. All rights reserved. BhawanaBoard is a project of SaathiCircle.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Login to BhawanaBoard</h2>
+            <p>For administrators and moderators only. User posts remain anonymous.</p>
+            <form id="login-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <p><small>By logging in, you agree to our Terms of Service and Privacy Policy.</small></p>
+        </div>
+    </div>
+
+    <!-- Gratitude Modal -->
+    <div class="modal" id="gratitude-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Share Your Gratitude</h2>
+            <p>What's one thing you're grateful for today?</p>
+            <textarea placeholder="I'm grateful for..." rows="5" id="gratitude-text"></textarea>
+            <button class="btn" id="submit-gratitude">Post Anonymously</button>
+            <p><small>Your gratitude post will be visible to others but completely anonymous.</small></p>
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript for demo purposes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modal functionality
+            const loginBtn = document.getElementById('login-btn');
+            const loginModal = document.getElementById('login-modal');
+            const closeModal = document.querySelectorAll('.close-modal');
+            const shareGratitudeBtn = document.getElementById('share-gratitude');
+            const gratitudeModal = document.getElementById('gratitude-modal');
+            const responseMessage = document.getElementById('response-message');
+            
+            // Show response message
+            function showResponseMessage() {
+                responseMessage.style.display = 'flex';
+                setTimeout(() => {
+                    responseMessage.style.display = 'none';
+                }, 3000);
+            }
+            
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginModal.style.display = 'flex';
+            });
+            
+            shareGratitudeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                gratitudeModal.style.display = 'flex';
+            });
+            
+            closeModal.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                });
+            });
+            
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+            
+            // Form submissions
+            document.getElementById('post-btn').addEventListener('click', function() {
+                showResponseMessage();
+            });
+            
+            document.getElementById('submit-gratitude').addEventListener('click', function() {
+                gratitudeModal.style.display = 'none';
+                showResponseMessage();
+            });
+            
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                loginModal.style.display = 'none';
+                showResponseMessage();
+            });
+            
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showResponseMessage();
+                this.reset();
+            });
+            
+            // Resource links
+            document.getElementById('helpline-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showResponseMessage();
+            });
+            
+            document.getElementById('counselor-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showResponseMessage();
+            });
+            
+            document.getElementById('education-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showResponseMessage();
+            });
+            
+            // Post actions
+            document.querySelectorAll('.post-action').forEach(action => {
+                action.addEventListener('click', function() {
+                    showResponseMessage();
+                });
+            });
+            
+            // Accordion functionality
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                
+                header.addEventListener('click', function() {
+                    const currentlyActive = document.querySelector('.accordion-item.active');
+                    
+                    if (currentlyActive && currentlyActive !== item) {
+                        currentlyActive.classList.remove('active');
+                    }
+                    
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Emotion selector
+            const emotionOptions = document.querySelectorAll('.emotion-option');
+            
+            emotionOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    emotionOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Refresh affirmation
+            const refreshBtn = document.querySelector('.refresh-affirmation');
+            const affirmationText = document.querySelector('.affirmation-text');
+            
+            const affirmations = [
+                "You are stronger than you think, and braver than you believe.",
+                "Your feelings are valid and important.",
+                "Today is a new opportunity to be kind to yourself.",
+                "You don't have to be perfect to be worthy of love and respect.",
+                "Small steps forward are still progress. Celebrate them.",
+                "You are not alone in how you feel. Many others understand.",
+                "It's okay to not be okay sometimes. Be gentle with yourself.",
+                "Your challenges don't define you. Your resilience does.",
+                "You have survived 100% of your bad days so far. You've got this.",
+                "Growth often comes from discomfort. You're growing every day."
+            ];
+            
+            refreshBtn.addEventListener('click', function() {
+                const randomIndex = Math.floor(Math.random() * affirmations.length);
+                affirmationText.textContent = `"${affirmations[randomIndex]}"`;
+                showResponseMessage();
+            });
+            
+            // Mood tracker
+            const moodOptions = document.querySelectorAll('.mood-option');
+            
+            moodOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    showResponseMessage();
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animation on scroll
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.fade-in, .slide-up');
+                
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementPosition < windowHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            // Set initial state for animated elements
+            document.querySelectorAll('.fade-in').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.6s ease-out';
+            });
+            
+            document.querySelectorAll('.slide-up').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(50px)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            });
+            
+            window.addEventListener('load', animateOnScroll);
+            window.addEventListener('scroll', animateOnScroll);
+        });
+    </script>
+</body>
+</html>
